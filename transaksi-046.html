@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Katalog Film</title>
+
+    <!-- Bootstrap 5.2.3 CSS -->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="stylee.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .film-card {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            text-align: center;
+        }
+        .film-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .film-card h5 {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+        .film-card p {
+            margin: 5px 0;
+        }
+        .film-card button {
+            margin-top: 10px;
+        }
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin: 30px 0;
+        }
+        .table-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar {
+            margin-bottom: 30px;
+        }
+        footer {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Katalog Film</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home-046.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil-046.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="transaksi-046.html">Transaksi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN TRANSAKSI -->
+    <section>
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">🎬 Pemesanan Tiket Film</h2>
+
+            <!-- KATALOG FILM -->
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="film-card">
+                        <img src="ASSETS/alice.jpeg" alt="alice In Borderland" onerror="this.src='alice in borderland'">
+                        <h5>Alice In Borderland</h5>
+                        <p>Harga: Rp 50.000</p>
+                        <button class="btn btn-primary btn-sm" onclick="pilihFilm('Alice In Borderland', 50000)">Pesan</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="film-card">
+                        <img src="ASSETS/drawing.jpeg" alt="Drawing Closer" onerror="this.src='Drawing'">
+                        <h5>Drawing Closer</h5>
+                        <p>Harga: Rp 50.000</p>
+                        <button class="btn btn-primary btn-sm" onclick="pilihFilm('Drawing Closer', 50000)">Pesan</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="film-card">
+                        <img src="ASSETS/If Wishes Could Kill Kdrama Poster.jpg" alt="If Wishes Could Kill" onerror="this.src='if wishes could kill'">
+                        <h5>If Wishes Could Kill</h5>
+                        <p>Harga: Rp 60.000</p>
+                        <button class="btn btn-primary btn-sm" onclick="pilihFilm('if wishes could', 60000)">Pesan</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="film-card">
+                        <img src="ASSETS/Burn The House Down.jpg" alt="Burn The House Down" onerror="this.src='burn the house down'">
+                        <h5>Burn The House Down</h5>
+                        <p>Harga: Rp 45.000</p>
+                        <button class="btn btn-primary btn-sm" onclick="pilihFilm('burn the house down', 45000)">Pesan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM PEMESANAN -->
+            <div class="form-section">
+                <h4 class="fw-bold mb-3">Form Pemesanan</h4>
+                <form id="formTransaksi" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Nama Pelanggan</label>
+                        <input type="text" class="form-control" id="namaPelanggan" placeholder="Nama">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Judul Film</label>
+                        <input type="text" class="form-control" id="judulFilm" placeholder="Pilih film" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Jumlah Tiket</label>
+                        <input type="number" class="form-control" id="jumlahTiket" value="1" min="1">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Total Harga</label>
+                        <input type="text" class="form-control" id="totalHarga" readonly>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-success w-100" onclick="tambahTransaksi()">Pesan</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TABEL TRANSAKSI -->
+            <div class="table-section">
+                <h4 class="fw-bold mb-3">Riwayat Pemesanan</h4>
+                <table class="table table-bordered" id="tabelTransaksi">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Pelanggan</th>
+                            <th>Judul Film</th>
+                            <th>Jumlah Tiket</th>
+                            <th>Total Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyTransaksi">
+                        <tr>
+                            <td>1</td>
+                            <td>Andi</td>
+                            <td>Avengers: Endgame</td>
+                            <td>2</td>
+                            <td>Rp 100.000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Budi</td>
+                            <td>Spider-Man: No Way Home</td>
+                            <td>3</td>
+                            <td>Rp 150.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-white text-center py-3">
+        <p class="mb-0">&copy; 2026 Katalog Film - UAS PW1</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function pilihFilm(judul, harga) {
+            document.getElementById('judulFilm').value = judul;
+            document.getElementById('totalHarga').value = 'Rp ' + harga.toLocaleString();
+            hitungTotal();
+        }
+
+        function hitungTotal() {
+            let harga = parseInt(document.getElementById('totalHarga').value.replace(/\D/g, '')) || 0;
+            let jumlah = parseInt(document.getElementById('jumlahTiket').value) || 0;
+            let total = harga * jumlah;
+            document.getElementById('totalHarga').value = total > 0 ? 'Rp ' + total.toLocaleString() : '';
+        }
+
+        document.getElementById('jumlahTiket').addEventListener('input', hitungTotal);
+
+        function tambahTransaksi() {
+            let nama = document.getElementById('namaPelanggan').value;
+            let film = document.getElementById('judulFilm').value;
+            let tiket = document.getElementById('jumlahTiket').value;
+            let total = document.getElementById('totalHarga').value;
+
+            if (nama === '' || film === '' || tiket === '' || total === '') {
+                alert('Semua field harus diisi!');
+                return;
+            }
+
+            let table = document.getElementById('bodyTransaksi');
+            let row = table.insertRow();
+
+            let no = table.rows.length;
+            row.insertCell(0).innerText = no;
+            row.insertCell(1).innerText = nama;
+            row.insertCell(2).innerText = film;
+            row.insertCell(3).innerText = tiket;
+            row.insertCell(4).innerText = total;
+
+            document.getElementById('namaPelanggan').value = '';
+            document.getElementById('judulFilm').value = '';
+            document.getElementById('jumlahTiket').value = '1';
+            document.getElementById('totalHarga').value = '';
+
+            alert('Tiket berhasil dipesan!');
+        }
+    </script><script>
+    // Variabel global buat nyimpen harga film
+    let hargaFilm = 0;
+
+    function pilihFilm(judul, harga) {
+        hargaFilm = harga; // simpan harga
+        document.getElementById('judulFilm').value = judul;
+        document.getElementById('totalHarga').value = 'Rp ' + harga.toLocaleString();
+        document.getElementById('jumlahTiket').value = 1;
+    }
+
+    function hitungTotal() {
+        let jumlah = parseInt(document.getElementById('jumlahTiket').value) || 0;
+        let total = hargaFilm * jumlah;
+        document.getElementById('totalHarga').value = total > 0 ? 'Rp ' + total.toLocaleString() : '';
+    }
+
+    document.getElementById('jumlahTiket').addEventListener('input', hitungTotal);
+
+    function tambahTransaksi() {
+        let nama = document.getElementById('namaPelanggan').value;
+        let film = document.getElementById('judulFilm').value;
+        let tiket = document.getElementById('jumlahTiket').value;
+        let total = document.getElementById('totalHarga').value;
+
+        if (nama === '' || film === '' || tiket === '' || total === '') {
+            alert('Semua field harus diisi!');
+            return;
+        }
+
+        let table = document.getElementById('bodyTransaksi');
+        let row = table.insertRow();
+
+        let no = table.rows.length;
+        row.insertCell(0).innerText = no;
+        row.insertCell(1).innerText = nama;
+        row.insertCell(2).innerText = film;
+        row.insertCell(3).innerText = tiket;
+        row.insertCell(4).innerText = total;
+
+        document.getElementById('namaPelanggan').value = '';
+        document.getElementById('judulFilm').value = '';
+        document.getElementById('jumlahTiket').value = '1';
+        document.getElementById('totalHarga').value = '';
+        hargaFilm = 0;
+
+        alert('Tiket berhasil dipesan!');
+    }
+</script>
+
+</body>
+</html>

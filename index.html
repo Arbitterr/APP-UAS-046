@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Katalog Film</title>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Katalog Film</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home-046.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil-046.html">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transaksi-046.html">Transaksi</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container" style="max-width: 400px;">
+            <h2 class="fw-bold text-center mb-4">Login</h2>
+            <form id="formLogin">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" placeholder="Masukkan username">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Masukkan password">
+                </div>
+                <button type="button" class="btn btn-primary w-100" onclick="validasiLogin()">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-primary text-white text-center py-3">
+        <p class="mb-0">&copy; 2026 Katalog Film - UAS PW1</p>
+    </footer>
+
+    <script>
+        function validasiLogin() {
+            let user = document.getElementById('username').value;
+            let pass = document.getElementById('password').value;
+
+            if (user === '' || pass === '') {
+                alert('Username dan Password tidak boleh kosong!');
+            } else {
+                alert('Login berhasil! (demo)');
+            }
+        }
+    </script>
+
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
